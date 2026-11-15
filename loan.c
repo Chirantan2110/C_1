@@ -5,7 +5,6 @@ int main() {
     float annual_income;
     int years_employed;
     _Bool is_eligible;  
-
   
     scanf("%d", &age);
 
