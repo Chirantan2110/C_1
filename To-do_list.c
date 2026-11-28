@@ -19,3 +19,41 @@ void delete_task(int task_number);
 void display_tasks();
 void add_task();
 bool validate_date(int day, int month, int year);
+void userChoice(char *choice) {
+    
+    // use strcmp to compare
+    if(strcmp(choice,"1")==0){
+
+      // if user choice 1
+
+        // Call the 'add_task' function 
+        add_task();
+
+   }else if((strcmp(choice,"2")==0)){  // if user choice 2
+            int task_number;
+        printf("Enter task number to delete: ");
+
+        // Take user input for 'task_number'
+        scanf("%d",&task_number);
+
+
+        // Delete task using 'delete_task' function
+       getchar();
+       delete_task(task_number);
+
+   }else if((strcmp(choice,"3")==0)){  // if user choice 3
+
+        // Display all tasks using 'display_tasks' function
+        display_tasks();
+
+   }else if((strcmp(choice,"4")==0)){  // if user choice 4
+
+        // Print exit message
+        printf("Exiting application. Goodbye!\n");
+
+   }else{ // Handle invalid choices
+
+        printf("Invalid choice!\n\n");
+        
+   }
+}
