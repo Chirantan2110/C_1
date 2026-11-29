@@ -57,3 +57,18 @@ void userChoice(char *choice) {
         
    }
 }
+void delete_task(int task_number) {
+    printf("Function to delete a task with task number %d\n", task_number);
+}
+
+void display_tasks() {
+    printf("Function to display all tasks\n");
+}
+
+void add_task() {
+    printf("Function to add a task\n");
+}
+
+bool validate_date(int day, int month, int year) {
+    printf("Function to validate deadline\n");
+}
