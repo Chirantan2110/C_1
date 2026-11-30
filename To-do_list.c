@@ -19,6 +19,9 @@ void delete_task(int task_number);
 void display_tasks();
 void add_task();
 bool validate_date(int day, int month, int year);
+void userChoice(char *choice);
+bool validate_date(int day, int month, int year) {
+}
 void userChoice(char *choice) {
     
     // use strcmp to compare
