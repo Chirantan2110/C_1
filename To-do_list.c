@@ -21,6 +21,13 @@ void add_task();
 bool validate_date(int day, int month, int year);
 void userChoice(char *choice);
 bool validate_date(int day, int month, int year) {
+    // Check if year is within reasonable bounds (1900-2100)
+    if(year>=1900 && year<=2100)
+    return true;
+
+    // Check if month is between 1 and 12 
+    if(month>=1 && month<=12)
+    return true;
 }
 void userChoice(char *choice) {
     
