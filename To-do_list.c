@@ -105,6 +105,30 @@ void add_task() {
     printf("Function to add a task\n");
 }
 
-bool validate_date(int day, int month, int year) {
-    printf("Function to validate deadline\n");
+int main() {
+    char choice[10];
+    printf("\nWelcome to the To-Do List Application!\n");
+
+    while (1) {
+        printf("Choose one operation:\n");
+        printf("1. Add Task\n");
+        printf("2. Delete Task\n");
+        printf("3. Display Tasks\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+
+        fgets(choice, sizeof(choice), stdin);
+        int len = strlen(choice);
+        if (len > 0 && choice[len - 1] == '\n') {
+            choice[len - 1] = '\0';
+        }
+
+        if (strcmp(choice, "4") == 0) {
+            printf("Exiting application. Goodbye!\n");
+            break;
+        }
+        
+        userChoice(choice);
+    }
+    return 0;
 }
