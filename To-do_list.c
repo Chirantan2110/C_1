@@ -22,12 +22,12 @@ bool validate_date(int day, int month, int year);
 void userChoice(char *choice);
 bool validate_date(int day, int month, int year) {
     // Check if year is within reasonable bounds (1900-2100)
-    if(year>=1900 && year<=2100)
-    return true;
+    if(year<1900 || year>2100)
+    return false;
 
     // Check if month is between 1 and 12 
-    if(month>=1 && month<=12)
-    return true;
+    if(month<1 || month>12)
+    return false;
      int month_day;
 
     // Special handling for February (accounting for leap years)
@@ -36,7 +36,7 @@ bool validate_date(int day, int month, int year) {
         // Leap year calculation:
         // 1. Divisible by 400 OR
         // 2. Divisible by 4 but not by 100
-        if(year%400==0 || (year%4==0 && year%100!=0)){
+        if((year%400==0) || (year%4==0 && year%100!=0)){
             // Leap year has 29 days in February
             month_day=29;
 
