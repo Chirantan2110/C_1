@@ -102,7 +102,62 @@ void display_tasks() {
 }
 
 void add_task() {
-    printf("Function to add a task\n");
+    #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+
+#define MAX_TASKS 100
+#define MAX_TASK_LENGTH 100
+
+char tasks[MAX_TASKS][MAX_TASK_LENGTH];
+int days[MAX_TASKS], months[MAX_TASKS], years[MAX_TASKS];
+int task_count = 0;
+
+void delete_task(int task_number);
+void display_tasks();
+void userChoice(char *choice);
+bool validate_date(int day, int month, int year);
+
+// ---------------------------------------------------
+void add_task() {
+    if (task_count >= MAX_TASKS) {
+        printf("Task list is full!\n\n");
+        return;
+    }
+
+    char task_name[MAX_TASK_LENGTH];
+    int day, month, year;
+    
+    printf("Enter task name: ");
+    
+    fgets(task_name, MAX_TASK_LENGTH, stdin);
+    
+    // Remove trailing newline if present
+    task_name[strcspn(task_name, "\n")] = '\0';
+    
+    printf("Enter deadline (DD MM YYYY): \n");
+    printf("Day: ");
+    scanf("%d", &day);
+    printf("Month: ");
+    scanf("%d", &month);
+    printf("Year: ");
+    scanf("%d", &year);
+    
+    // Clear the newline from previous input
+    getchar();
+
+    if (!validate_date(day, month, year)) {
+        printf("Invalid date! Task not added.\n\n");
+        return;
+    }
+
+    strcpy(tasks[task_count], task_name);
+    days[task_count] = day;
+    months[task_count] = month;
+    years[task_count] = year;
+    task_count++;
+    printf("Task added successfully!\n\n");
 }
 
 int main() {
