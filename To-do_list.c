@@ -97,8 +97,24 @@ void delete_task(int task_number) {
     printf("Function to delete a task with task number %d\n", task_number);
 }
 
-void display_tasks() {
-    printf("Function to display all tasks\n");
+void display_tasks() 
+    {
+    // Check if are tasks available or not
+    if(task_count==0){
+        printf("No tasks available.\n\n");
+
+        // Return from the function 
+        return;
+    }
+
+    printf("\nYour Tasks:\n");
+
+    // Loop through all arrays (tasks, months, years, days) to display all tasks
+    for(int i = 0 ; i < task_count; i++){
+        
+        printf("%d. %s - Deadline: %02d-%02d-%d\n", i+1,tasks[i],days[i],months[i],years[i]);
+    }
+    printf("\n");
 }
 
 void add_task() {
