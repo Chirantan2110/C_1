@@ -45,6 +45,7 @@ bool validate_date(int day, int month, int year) {
     else{  // All other months have 31 days  
         month_day=31;
     }
+    return day >= 1 && day <= month_day;
 }
 void userChoice(char *choice) {
     
@@ -64,7 +65,7 @@ void userChoice(char *choice) {
        delete_task(task_number);
    }else if((strcmp(choice,"3")==0)){  
 
-        Display all tasks using 'display_tasks' function
+       // Display all tasks using 'display_tasks' function
         display_tasks();
 
    }else if((strcmp(choice,"4")==0)){  // if user choice 4
