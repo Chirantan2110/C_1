@@ -78,7 +78,26 @@ void userChoice(char *choice) {
    }
 }
 void delete_task(int task_number) {
-    printf("Function to delete a task with task number %d\n", task_number);
+    // Find out the index using task_number
+    int index = task_number - 1;
+
+    // Check if index is within valid range
+    if(index>=0 && index<task_count){
+        printf("Task '%s' deleted successfully!\n\n", tasks[index]);
+        
+        // After deletion, shift all subsequent elements one position to the left
+        for(int i=index;i<task_count-1;i++){
+            strcpy(tasks[i],tasks[i+1]);
+            days[i] = days[i + 1];
+            months[i] = months[i + 1];
+            years[i] = years[i + 1];
+
+        }
+        task_count--;
+    }else{
+        printf("Invalid task number!\n\n");
+    }
+}
 }
 void display_tasks() 
     {
