@@ -98,7 +98,6 @@ void delete_task(int task_number) {
         printf("Invalid task number!\n\n");
     }
 }
-}
 void display_tasks() 
     {
     // Check if are tasks available or not
