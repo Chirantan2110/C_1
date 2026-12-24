@@ -1,1 +1,24 @@
+#include <stdio.h> 
+#include <stdlib.h> // for rand()
+#include <string.h> // for strcpy()
 
+#define MAX_QUESTION_LEN 200
+#define MAX_OPTION_LEN 50
+#define NUM_QUESTIONS 3
+
+void play_quiz() {
+    printf("Welcome to C Programming Quiz!\n");
+    char questions[NUM_QUESTIONS][MAX_QUESTION_LEN];
+   
+    char options[NUM_QUESTIONS][4][MAX_OPTION_LEN];
+   
+    char answers[NUM_QUESTIONS];
+    
+    int question_order[3] = {0, 1, 2};
+    initialize_and_shuffle(questions, options, answers, question_order, 3);
+}
+
+int main() {
+    play_quiz();
+    return 0;
+}
