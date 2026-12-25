@@ -6,6 +6,11 @@
 #define MAX_OPTION_LEN 50
 #define NUM_QUESTIONS 3
 
+void initialize_and_shuffle(char questions[][MAX_QUESTION_LEN], char options[][4][MAX_OPTION_LEN], char answers[], int *order, int n) {
+
+srand(time(NULL));
+}
+
 void play_quiz() {
     printf("Welcome to C Programming Quiz!\n");
     char questions[NUM_QUESTIONS][MAX_QUESTION_LEN];
