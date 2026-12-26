@@ -7,6 +7,15 @@
 #define NUM_QUESTIONS 3
 
 void initialize_and_shuffle(char questions[][MAX_QUESTION_LEN], char options[][4][MAX_OPTION_LEN], char answers[], int *order, int n) {
+strcpy(questions[0], "What does the '++' operator do in C?");
+    strcpy(options[0][0], "A) Adds 2");
+    strcpy(options[0][1], "B) Increments by 1");
+    strcpy(options[0][2], "C) Multiplies by 2");
+    strcpy(options[0][3], "D) Squares the value");
+    answers[0] = 'B';
+
+
+
 
 srand(time(NULL));
 }
